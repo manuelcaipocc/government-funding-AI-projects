@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="eu--german-funding-opportunities">EU &amp; German Funding Opportunities</h1>
+<h2 id="ai-driven-fault-analysis-and-fault-classification-for-electric-drivetrains">AI-Driven Fault Analysis and Fault Classification for Electric Drivetrains</h2>
+<p><strong>Prepared for internal review — Mercedes-Benz AG, RD/EDD</strong>
+<strong>Reference date: 12 May 2026</strong></p>
+<hr>
+<blockquote>
+<p><strong>How to read this table:</strong>
+Each row represents one funding program or specific call. Columns cover the strategic fit with the project topic, key eligibility requirements, expected deliverables, current deadline status, and suitability for large industrial companies such as Mercedes-Benz.</p>
+<p><strong>Status indicators:</strong> [OPEN] - Open call · [CLOSED] - Closed call · [ROLLING] - Rolling / No fixed deadline · [MONITOR] - Monitor for future calls</p>
+</blockquote>
+<hr>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Program / Funding Line</th>
+<th>Official Reference</th>
+<th>Relevance to the Project Topic</th>
+<th>Key Eligibility Requirements</th>
+<th>Expected Deliverables &amp; Outputs</th>
+<th>Deadline &amp; Status (as of 12.05.2026)</th>
+<th>Fit for Large Companies (e.g., Mercedes-Benz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><strong>Horizon Europe – Cluster 4: Digital, Industry and Space</strong></td>
+<td><a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/programmes/horizon">Horizon Europe Funding &amp; Tenders Portal</a> / <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals?callIdentifier=HORIZON-CL4-2026-04">CL4 2026 calls</a></td>
+<td>Very strong fit for industrial AI, AI agents, robotics, trustworthy AI, digital twins, data spaces, edge/cloud, and AI validation tools. Best framed as: <strong>AI-based fault analysis pipeline</strong>, <strong>model-based + data-driven diagnostics</strong>, <strong>AI agents for engineering diagnosis</strong>, <strong>trustworthy AI for drivetrain fault classification</strong>, or <strong>digital twin + fault classification</strong>.</td>
+<td>European consortium of at least 3 entities from 3 eligible countries. Large companies may participate as industrial end-users, OEMs, system integrators, or technology providers. Requirements include scientific/technical excellence, European impact, exploitation plan, data management, ethics, security, robustness, AI trustworthiness, and TRL justification.</td>
+<td>Prototypes, demonstrators, industrial datasets, benchmarks, toolchains, AI architectures, industrial validation, robustness documentation, publications, industrial exploitation, standardization contributions, technology transfer.</td>
+<td>Many CL4 2026 calls opened January 2026; several closed <strong>15.04.2026</strong>. [CLOSED] Focus on 2027 calls or later open topics.</td>
+<td><strong>Very High.</strong> Likely one of the best funding lines if the focus is applied industrial AI, not only mobility.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><strong>Horizon Europe – CL4 Topic: Next-Generation AI Agents for Real-World Applications</strong></td>
+<td><a href="https://www.horizon-europe.gouv.fr/next-generation-ai-agents-real-world-applications-apply-ai-sectors-ria-partnership-ai-data-and">Topic: Next-Generation AI Agents for Real-World Applications</a></td>
+<td>Excellent fit if the project is framed as <strong>AI agents for fault analysis engineering workflows</strong>: agents that read sensor logs, DTCs, test reports, and technical documentation, then generate fault hypotheses for electric drivetrain systems.</td>
+<td>RIA action. Research expected on AI agents with planning, memory, reasoning, multimodality, and autonomy for real-world applications. Requires strong consortium, real use cases, rigorous evaluation, safety, reliability, traceability, and transfer to Apply AI sectors.</td>
+<td>AI agents evaluated in real scenarios, industrial user tests, performance and reliability metrics, integration with engineering tools, technical documentation, datasets/benchmarks, evidence of industrial value.</td>
+<td>HORIZON-CL4-2026-05-DIGITAL-EMERGING-02: opened January 2026; closed <strong>15.04.2026</strong>. [CLOSED] Review 2027 equivalents and new Apply AI calls.</td>
+<td><strong>Very High</strong>, especially if Mercedes targets GenAI/agentic AI for engineering, validation, and diagnostics.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><strong>Horizon Europe – Cluster 5: Climate, Energy and Mobility</strong></td>
+<td><a href="https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/cluster-5-climate-energy-and-mobility_en">Cluster 5 – Climate, Energy and Mobility</a></td>
+<td>Very strong fit for automotive, EV, batteries, powertrains, connected mobility, CCAM, safety, and emissions reduction. Best framing: <strong>AI-driven health monitoring of EV drivetrain components</strong>, <strong>fault classification for electric powertrain reliability</strong>, <strong>predictive diagnostics for EV systems</strong>, or <strong>digital twin for electric drivetrain degradation and failure modes</strong>.</td>
+<td>European consortium; alignment with Green Deal, sustainable mobility, and European competitiveness. Typically involves OEMs, suppliers, research centers, universities, software companies, and testing labs.</td>
+<td>Demonstrators, validated methods, digital twins, test protocols, reliability models, health monitoring systems, data-driven diagnostics, reduction of test time/cost, safety/reliability improvements for EVs.</td>
+<td>Many CL5 2026 calls opened Sept–Dec 2025; several closed Jan–Mar 2026. Others open in 2026 with deadlines in Sep/Oct/Dec depending on topic. [MONITOR] Check each specific topic.</td>
+<td><strong>Very High.</strong> For Mercedes, this is likely the most natural line if the project is explicitly linked to EV drivetrain, reliability, testing, and mobility.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><strong>Horizon Europe – CL5 Topic: Data-Driven Circular Economy for the e-Mobility Ecosystem</strong></td>
+<td><a href="https://www.horizon-europe.gouv.fr/data-driven-circular-economy-e-mobility-ecosystem-2zero-partnership-42339">Topic: Data-driven circular economy for e-mobility ecosystem</a></td>
+<td>Very good fit: the topic explicitly mentions component health, RUL, and EV drivetrains. The project can be presented as <strong>component health monitoring and fault classification for EV drivetrain components</strong>, linking diagnostics to circularity, service life, repair, remanufacturing, and sustainability.</td>
+<td>Specific CL5 / 2Zero topic. European consortium in e-mobility, OEMs, suppliers, recycling/circularity partners, digital/data partners, and research. Must include data, component evaluation, circularity strategy, and optionally a digital product passport.</td>
+<td>Component health monitoring, RUL estimation, circularity strategies, wear/fatigue/thermal stress assessment, decision models for repair/reuse/remanufacturing, environmental and economic metrics.</td>
+<td>Cluster 5 topic for 2026/2027; verify exact deadline on Funding &amp; Tenders portal per topic. [MONITOR] Check specific topic page.</td>
+<td><strong>Very High</strong> if the project connects with RUL, health monitoring, EV drivetrain, and circular economy.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><strong>Digital Europe Programme – DIGITAL-2026-AI-DATA-10</strong></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/activities/digital-programme">Digital Europe Programme</a></td>
+<td>Good fit if the project targets <strong>deployment</strong>, <strong>data infrastructure</strong>, <strong>AI compliance</strong>, <strong>data sharing</strong>, <strong>industrial data spaces</strong>, <strong>trusted AI services</strong>, or <strong>regulatory compliance through data</strong>. Less focused on basic research; more on adoption and deployment at scale.</td>
+<td>Eligible consortia or entities per call. Expected outcomes include practical implementation, adoption, interoperability, security, regulatory compliance, high-quality data, and industrial or administrative impact.</td>
+<td>Platforms, services, datasets, deployable pilots, compliance tools, data spaces, digital infrastructure, adoption by real users.</td>
+<td><strong>21.04.2026 – 01.10.2026.</strong> [OPEN] as of 12.05.2026.</td>
+<td><strong>High</strong>, especially if Mercedes wants to build a platform, data space, or compliance/AI governance layer for diagnostics.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td><strong>Digital Europe – Advanced Digital Skills (DIGITAL-2026-SKILLS-10)</strong></td>
+<td><a href="https://www.ffg.at/en/europe/dep/calls/SO4_2026_2">Digital Europe – Skills calls</a></td>
+<td>Indirect fit: useful if the project includes advanced training for engineers in AI, diagnostics, MLOps, trustworthy AI, safety, data engineering, or AI Act readiness.</td>
+<td>Advanced training activities, digital talent development, educational programs, academia–industry cooperation, focus on key digital technologies.</td>
+<td>Curricula, courses, specialist training, industrial upskilling, educational materials, certifications, or training programs.</td>
+<td><strong>21.04.2026 – 01.10.2026.</strong> [OPEN]</td>
+<td><strong>Medium.</strong> Valuable as a complementary package, not as the primary funding source for the technical system.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td><strong>GenAI4EU</strong></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/policies/genai4eu">GenAI4EU – Funding opportunities</a></td>
+<td>Very strong fit if the project includes <strong>generative AI / agentic AI</strong> to analyze logs, fault reports, sensor data, technical documentation, warranty cases, DTCs, and test results.</td>
+<td>GenAI4EU is not a single program but a set of opportunities across Horizon Europe, Digital Europe, and EIC. Expected: sectoral application of generative AI with a solid use case, European added value, safety, trust, compliance, and adoption.</td>
+<td>Applied GenAI, trustworthy models/services, sector pilots, engineering tools, productivity gains, cost/time reduction, support for European technological sovereignty.</td>
+<td>Depends on each call. Some 2025/2026 calls already closed; the Commission indicates GenAI4EU opportunities continue in 2026–2027. [MONITOR] Monitor new calls.</td>
+<td><strong>High</strong> if the project goes beyond classical ML and includes GenAI/AI agents for engineering workflows.</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td><strong>Apply AI Strategy / Apply AI Calls</strong></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/policies/apply-ai">Apply AI Strategy</a></td>
+<td>Fits as a <strong>strategic framing</strong> to justify that AI must be adopted in sectors such as automotive, manufacturing, energy, and mobility. Useful for positioning the project within EU AI adoption policy.</td>
+<td>Not a standalone call but a strategy implemented through Horizon Europe, Digital Europe, and other lines. Expects real AI adoption, sectoral competitiveness, technological sovereignty, and impact-driven use cases.</td>
+<td>AI implementation in strategic sectors, accelerated adoption, innovation pipelines, trustworthy tools, economic/industrial impact metrics.</td>
+<td>Dates depend on each specific Apply AI call. Digital Europe 2026 examples have deadline <strong>01.10.2026</strong>; several Horizon CL4 Apply AI 2026 calls closed <strong>15.04.2026</strong>. [MONITOR] Check each call.</td>
+<td><strong>High as a narrative umbrella</strong> — use to justify strategic relevance, not as the sole funding line.</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td><strong>EuroHPC / AI Factories</strong></td>
+<td><a href="https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes_en">AI Factories Access Modes – EuroHPC JU</a></td>
+<td>Useful if the project requires training/fine-tuning of large models, massive simulation, synthetic data generation, multimodal AI, or foundation models for engineering. Less relevant for a simple tabular classifier; very relevant for GenAI/multimodal/large-scale simulation scenarios.</td>
+<td>AI Factories provide access to supercomputing capacity and expert support for industry and scientific communities. Access modes vary by need.</td>
+<td>Trained/validated models, benchmarks, use of European HPC infrastructure, scalability, expert support, reduced dependency on external technology.</td>
+<td>Most access modes function as <strong>access calls</strong> or rolling/recurring modes; not always a classic grant. [ROLLING] Check each AI Factory.</td>
+<td><strong>Medium–High.</strong> Very useful if the project has a compute-intensive component; use as a complement for standard applied AI workloads.</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td><strong>BMWK/BMWE – Development of Digital Technologies (Entwicklung digitaler Technologien, 2022–2026)</strong></td>
+<td><a href="https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/entwicklung-digitaler-technologien.html">Förderdatenbank</a> / <a href="https://projekttraeger.dlr.de/de/foerderung/foerderangebote-und-programme/entwicklung-digitaler-technologien-2022-2026">DLR Projektträger</a></td>
+<td>Very strong national German fit for applied AI, cybersecurity, 5G/6G, robotics, digital twins, data infrastructures, and advanced digital technologies. For this topic: <strong>industrial AI fault diagnosis</strong>, <strong>digital twin of electric drivetrain</strong>, <strong>trustworthy ML for failure classification</strong>, <strong>secure AI pipeline for automotive engineering</strong>.</td>
+<td>Pre-competitive project with high innovation potential, novel digital applications, work mainly conducted in Germany, and national/European/international cooperation and transfer. Excludes pure basic research and infrastructure measures.</td>
+<td>Proof of technological feasibility, proof of economic viability, demonstration of new digital technology utility, holistic solutions, market transfer, platforms/ecosystems, contribution to German/European competitiveness.</td>
+<td>Program runs 2022–2026; base notice valid until <strong>30.06.2026</strong> per Förderinfo. Specific dates depend on each thematic Förderaufruf. [MONITOR] Monitor thematic calls on AI/industrial digitalization.</td>
+<td><strong>Very High.</strong> Likely one of the best national options if a thematic AI/industrial digitalization call is opened.</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td><strong>BMWK/BMWE – DNS: Digital – Sustainable – System-Ready Future Mobility</strong></td>
+<td><a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/fahrzeug-und-systemtechnologien.html">BMWK – DNS Förderprogramm</a> / <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/B/bekanntmachung-foerderprogramm-dns-der-zukunftsfaehigen-mobilitaet.html">DNS Bekanntmachung</a></td>
+<td>Very strong fit for German automotive industry. Best framing: <strong>AI-driven diagnostics for electric drivetrain</strong>, <strong>system-level reliability</strong>, <strong>digitalized validation</strong>, <strong>fault classification in EV development</strong>, or <strong>vehicle/system technologies</strong>.</td>
+<td>R&amp;D in future mobility, digitalization, sustainability, and system-readiness. Industrial companies, universities, and research centers may participate. Clear innovation, technical/economic risk, technology transfer, competitiveness expected.</td>
+<td>Demonstrators, vehicle/system technologies, validation in relevant environments, digitalization of development processes, reliability, sustainability, industrial transfer.</td>
+<td>New Förderrichtlinie in force since December 2024. Specific dates depend on Förderaufrufe/Stichtage. One 2026 call had a deadline of <strong>31.03.2026</strong>, but new Stichtage are expected. [MONITOR] Monitor new Stichtage.</td>
+<td><strong>Very High.</strong> For Mercedes, this may be the most natural national line for a directly automotive project.</td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td><strong>Forschungszulage – German R&amp;D Tax Incentive (Research Allowance)</strong></td>
+<td><a href="https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerliche_Themengebiete/Forschungszulage/forschungszulage.html">BMF – Forschungszulage</a> / <a href="https://www.bescheinigung-forschungszulage.de/">BSFZ</a></td>
+<td>Very practical for funding internal R&amp;D in Germany, including for large companies. Excellent fit if the project demonstrates novelty, technical uncertainty, and experimental development: <strong>new AI method for fault classification</strong>, <strong>robust drivetrain fault diagnosis</strong>, <strong>explainable model</strong>, <strong>uncertainty estimation</strong>, <strong>industrial validation</strong>.</td>
+<td>Company subject to taxation in Germany. Project must qualify as Grundlagenforschung (basic research), industrielle Forschung (industrial research), or experimentelle Entwicklung (experimental development). BSFZ evaluates novelty, risk/uncertainty, and planning.</td>
+<td>Technical R&amp;D documentation, project description, objectives and expected results, project plan, milestones, budget, eligible costs. Practical outputs: algorithms, prototypes, software, models, tests, documentation.</td>
+<td><strong>Not a competitive call.</strong> Certification can be requested before, during, or after the R&amp;D activity. The Forschungszulage Antrag can be submitted up to 4 years after; e.g., eligible expenses from 2025 can be claimed until <strong>31.12.2029</strong>. [ROLLING] Always open.</td>
+<td><strong>Very High as a parallel instrument.</strong> Likely the most practical tool for internal German R&amp;D — can be combined with any other program.</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td><strong>Digital Europe – Automotive / Digital Technology Developments for Automotive (DIGITAL-2026-AI-09-AUTOMOTIVE)</strong></td>
+<td><a href="https://topictree.ideal-ist.eu/topic/6647">Topic information – ideal-ist</a></td>
+<td>Relevant if the goal is to participate in a European roadmap/architecture initiative for automotive software, hardware, AI models, autonomous driving, and digital solutions.</td>
+<td>Focused on coordination, roadmap development, high-level architectures, interfaces, and building a participant ecosystem. Less focused on developing a specific classifier.</td>
+<td>Strategic roadmap for automotive digital technologies, definition of architectures and interfaces for software/hardware/AI models/autonomous driving, ecosystem creation.</td>
+<td>Associated with DIGITAL 2026. [MONITOR] Verify current status on Funding &amp; Tenders — many Digital 2026 calls have 2025/2026 windows with specific deadlines.</td>
+<td><strong>Medium–High</strong> as a strategic initiative; not necessarily the best line for funding the full technical development.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="quick-reference-open-calls-as-of-12-may-2026">Quick Reference: Open Calls as of 12 May 2026</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Program</th>
+<th>Deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[OPEN]</td>
+<td>Digital Europe – DIGITAL-2026-AI-DATA-10</td>
+<td>01.10.2026</td>
+</tr>
+<tr>
+<td>[OPEN]</td>
+<td>Digital Europe – DIGITAL-2026-BESTUSE-RSF-10</td>
+<td>01.10.2026</td>
+</tr>
+<tr>
+<td>[OPEN]</td>
+<td>Digital Europe – DIGITAL-2026-SKILLS-10</td>
+<td>01.10.2026</td>
+</tr>
+<tr>
+<td>[OPEN]</td>
+<td>Digital Europe – AI Regulatory Compliance (DIGITAL-2026-AI-DATA-10)</td>
+<td>01.10.2026</td>
+</tr>
+<tr>
+<td>[ROLLING]</td>
+<td>Forschungszulage (R&amp;D Tax Incentive)</td>
+<td>Rolling — always open</td>
+</tr>
+<tr>
+<td>[MONITOR]</td>
+<td>Horizon Europe CL4 &amp; CL5 – 2027 calls</td>
+<td>To be determined 2026/2027</td>
+</tr>
+<tr>
+<td>[MONITOR]</td>
+<td>BMWK DNS – new Stichtage</td>
+<td>To be determined</td>
+</tr>
+<tr>
+<td>[MONITOR]</td>
+<td>Chips JU 2026 calls</td>
+<td>Confirm on portal</td>
+</tr>
+<tr>
+<td>[MONITOR]</td>
+<td>EuroHPC / AI Factories access</td>
+<td>Rolling access</td>
+</tr>
+<tr>
+<td>[CLOSED]</td>
+<td>Horizon Europe CL4 (HORIZON-CL4-2026-05)</td>
+<td>15.04.2026</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="key-recommendations-for-us">Key Recommendations for US</h2>
+<ol>
+<li><strong>Forschungszulage (Row 18)</strong> — Start immediately. Rolling instrument, no competition, can be applied in parallel with any other program. Covers a significant share of eligible R&amp;D personnel costs.</li>
+<li><strong>Horizon Europe – Cluster 5 (Row 4 &amp; 5)</strong> — Most natural strategic fit for an EV drivetrain project. Target 2027 calls. Begin consortium building now.</li>
+<li><strong>Digital Europe open calls (Rows 6, 7, 20)</strong> — Deadline 01.10.2026. These are currently open and feasible to apply for within this window.</li>
+<li><strong>BMWK DNS (Row 15)</strong> — Best national automotive line. Monitor for new Stichtage under the December 2024 Förderrichtlinie.</li>
+<li><strong>Chips JU (Rows 12 &amp; 13)</strong> — Very high fit if the project touches SDV, embedded AI, or edge diagnosis. Confirm 2026 call status on the official portal.</li>
+</ol>
+
+</body>
+</html>
